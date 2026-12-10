@@ -1,0 +1,20 @@
+{
+  "folders": [{"path": "."}],
+  "settings": {
+    "python.testing.pytestEnabled": true,
+    "python.testing.pytestArgs": ["tests"],
+    "python.analysis.extraPaths": ["${workspaceFolder}"],
+    "files.exclude": {
+      "**/.venv": true,
+      "**/__pycache__": true,
+      "**/emotia.db": true
+    }
+  },
+  "extensions": {
+    "recommendations": [
+      "ms-python.python",
+      "ms-python.debugpy",
+      "ms-python.vscode-pylance"
+    ]
+  }
+}

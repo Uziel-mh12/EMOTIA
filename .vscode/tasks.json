@@ -1,0 +1,52 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "EMOTIA: instalar e inicializar",
+      "type": "shell",
+      "command": "python scripts/bootstrap.py",
+      "problemMatcher": []
+    },
+    {
+      "label": "EMOTIA: iniciar servidor",
+      "type": "process",
+      "dependsOn": "EMOTIA: instalar e inicializar",
+      "isBackground": true,
+      "command": "${workspaceFolder}/.venv/bin/python",
+      "args": ["main.py"],
+      "windows": {
+        "command": "${workspaceFolder}\\.venv\\Scripts\\python.exe"
+      },
+      "problemMatcher": {
+        "owner": "emotia",
+        "pattern": [{"regexp": ".*", "file": 1, "line": 1, "message": 0}],
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": "NiceGUI ready to go",
+          "endsPattern": "NiceGUI ready to go"
+        }
+      }
+    },
+    {
+      "label": "EMOTIA: ejecutar pruebas",
+      "type": "process",
+      "dependsOn": "EMOTIA: instalar e inicializar",
+      "command": "${workspaceFolder}/.venv/bin/python",
+      "args": ["-m", "pytest", "-q"],
+      "windows": {
+        "command": "${workspaceFolder}\\.venv\\Scripts\\python.exe"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "EMOTIA: migrar base de datos",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/bin/alembic",
+      "args": ["upgrade", "head"],
+      "windows": {
+        "command": "${workspaceFolder}\\.venv\\Scripts\\alembic.exe"
+      },
+      "problemMatcher": []
+    }
+  ]
+}

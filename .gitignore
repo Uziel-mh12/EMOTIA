@@ -1,0 +1,14 @@
+.env
+.venv/
+__pycache__/
+.pytest_cache/
+*.py[cod]
+emotia.db
+*.sqlite3
+.DS_Store
+firebase-service-account.json
+*service-account*.json
+firebase-debug.log
+firestore-debug.log
+ui-debug.log
+.nicegui/
